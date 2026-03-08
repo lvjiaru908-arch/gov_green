@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>消息中心 - EcoWork 管理端</title>
+    <link rel="stylesheet" href="./company.css">
+    <style>
+        :root { --msg-bg: #fff; --msg-hover: #f3f3f3; --msg-active: #e2ebe2; }
+        body { background: #f0f2f0; height: 100vh; overflow: hidden; margin: 0; }
+        .message-container {
+            max-width: 1200px; height: calc(100vh - 100px);
+            margin: 20px auto; background: #fff;
+            border: 1px solid var(--up-border); border-radius: 12px;
+            display: flex; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .msg-sidebar { width: 320px; border-right: 1px solid var(--up-border); display: flex; flex-direction: column; }
+        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--up-border); font-weight: bold; font-size: 18px; }
+        .chat-list { flex: 1; overflow-y: auto; }
+        .chat-item { padding: 15px 20px; display: flex; gap: 12px; cursor: pointer; border-bottom: 1px solid #f9f9f9; transition: 0.2s; }
+        .chat-item:hover { background: var(--msg-hover); }
+        .chat-item.active { background: var(--msg-active); border-right: 3px solid var(--up-green); }
+        .avatar { width: 45px; height: 45px; border-radius: 50%; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+        .chat-info { flex: 1; overflow: hidden; }
+        .chat-name-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+        .chat-name { font-weight: 600; color: var(--up-dark); font-size: 14px; }
+        .msg-time { font-size: 12px; color: #999; }
+        .last-msg { font-size: 13px; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .chat-main { flex: 1; display: flex; flex-direction: column; background: #f9faf9; }
+        .chat-header { padding: 15px 25px; background: #fff; border-bottom: 1px solid var(--up-border); font-weight: bold; }
+        #chat-window { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .bubble-wrapper { display: flex; width: 100%; }
+        .bubble-wrapper.me { justify-content: flex-end; }
+        .bubble { max-width: 70%; padding: 10px 15px; border-radius: 12px; font-size: 14px; line-height: 1.5; }
+        .bubble.other { background: #fff; border: 1px solid var(--up-border); }
+        .bubble.me { background: var(--up-green); color: #fff; }
+
+        /* 系统通知专用样式 */
+        .system-notice-card { background: #fff; border: 1px solid var(--up-border); border-radius: 8px; padding: 15px; margin-bottom: 10px; }
+        .system-notice-card h5 { margin: 0 0 8px 0; color: #ff4d4f; }
+
+        .chat-input-area { padding: 20px; background: #fff; border-top: 1px solid var(--up-border); display: flex; gap: 10px; }
+        .chat-input-area input { flex: 1; padding: 10px 15px; border: 1px solid var(--up-border); border-radius: 20px; outline: none; }
+    </style>
+</head>
+<body>
+    <header class="up-header">
+        <div class="header-content">
+            <div class="logo" onclick="window.history.back()" style="cursor:pointer">EcoWork</div>
+            <nav class="top-nav"><a href="#" class="active">管理端消息中心</a></nav>
+        </div>
+    </header>
+
+    <div class="message-container">
+        <div class="msg-sidebar">
+            <div class="sidebar-header">全部消息</div>
+            <div class="chat-list" id="chat-list">
+                </div>
+        </div>
+
+        <div class="chat-main">
+            <div class="chat-header" id="current-chat-name">点击联系人开始沟通</div>
+            <div id="chat-window">
+                <div style="text-align: center; color: #999; margin-top: 50px;">请选择左侧列表进行回复</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="msg-input" placeholder="输入回复内容...">
+                <button class="primary-btn" onclick="sendMessage()" style="padding: 8px 20px;">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const contacts = [
+            { id: 0, name: "📢 系统预警通知", last: "检测到3家企业排放异常...", time: "10:25", avatar: "🤖", type: 'system' },
+            { id: 1, name: "华东制药有限公司", last: "好的，整改报告已提交。", time: "11:05", avatar: "🏭" },
+            { id: 2, name: "绿能科技(深圳)公司", last: "关于Q2季度的碳指标...", time: "昨天", avatar: "🔋" },
+            { id: 3, name: "大兴化工厂", last: "收到了，我们会按时核查。", time: "星期三", avatar: "🧪" }
+        ];
+
+        function renderContacts() {
+            const list = document.getElementById('chat-list');
+            list.innerHTML = contacts.map(c => `
+                <div class="chat-item" onclick="selectChat(${c.id}, '${c.name}', '${c.type || 'user'}')">
+                    <div class="avatar">${c.avatar}</div>
+                    <div class="chat-info">
+                        <div class="chat-name-row">
+                            <span class="chat-name">${c.name}</span>
+                            <span class="msg-time">${c.time}</span>
+                        </div>
+                        <div class="last-msg">${c.last}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectChat(id, name, type) {
+            document.querySelectorAll('.chat-item').forEach((item, idx) => {
+                item.classList.toggle('active', idx === id);
+            });
+            document.getElementById('current-chat-name').innerText = name;
+            const window = document.getElementById('chat-window');
+
+            if(type === 'system') {
+                // 如果点的是系统通知，显示卡片列表
+                window.innerHTML = `
+                    <div class="system-notice-card">
+                        <h5>⚠️ 排放超标预警</h5>
+                        <p>大兴化工厂 1 号排口氮氧化物超标 15%，请及时联系企业。</p>
+                        <small style="color:#999">2026-02-10 10:00</small>
+                    </div>
+                    <div class="system-notice-card">
+                        <h5>✅ 审核通过通知</h5>
+                        <p>绿能科技(深圳)公司 提交的年度报告已通过系统自动初审。</p>
+                        <small style="color:#999">2026-02-09 15:30</small>
+                    </div>
+                `;
+            } else {
+                // 如果点的是企业，显示聊天气泡
+                window.innerHTML = `
+                    <div class="bubble-wrapper">
+                        <div class="bubble other">您好，我是${name}的环保专员。关于最新的减排政策我有几个疑问。</div>
+                    </div>
+                    <div class="bubble-wrapper me">
+                        <div class="bubble me">请讲，如果是关于“清风行动”的，可以直接查阅附件。</div>
+                    </div>
+                `;
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('msg-input');
+            const val = input.value.trim();
+            if(!val) return;
+            const window = document.getElementById('chat-window');
+            window.innerHTML += `<div class="bubble-wrapper me"><div class="bubble me">${val}</div></div>`;
+            input.value = '';
+            window.scrollTop = window.scrollHeight;
+        }
+
+        renderContacts();
+    </script>
+</body>
+</html>

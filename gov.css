@@ -1,0 +1,289 @@
+/* 复刻企业端配色 */
+:root {
+    --up-green: #14a800;
+    --up-dark: #001e00;
+    --up-border: #d5e0d5;
+    --up-gray: #f2f7f2;
+}
+
+body { 
+    margin: 0; 
+    font-family: -apple-system, system-ui, sans-serif; 
+    background: var(--up-gray); 
+    color: var(--up-dark); 
+}
+
+/* 导航复刻 */
+.up-header { background: #fff; border-bottom: 1px solid var(--up-border); position: sticky; top: 0; z-index: 1000; }
+.header-content { max-width: 1050px; margin: 0 auto; display: flex; align-items: center; height: 64px; padding: 0 20px; }
+.logo { color: var(--up-green); font-size: 24px; font-weight: bold; margin-right: 40px; }
+.top-nav a { text-decoration: none; color: var(--up-dark); margin-right: 30px; font-weight: 500; font-size: 14px; transition: 0.2s; }
+.top-nav a.active { color: var(--up-green); border-bottom: 2px solid var(--up-green); padding-bottom: 21px; }
+
+/* 内容容器 */
+.main-content { max-width: 1050px; margin: 30px auto; padding: 0 20px; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* 按钮复刻 */
+.primary-btn {
+    background-color: var(--up-green);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.primary-btn:hover { background-color: #118f00; transform: translateY(-1px); }
+
+
+/* 涟漪动效的样式 */
+.ripple {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-animation 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.msg-icon {
+    font-size: 20px;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 鼠标划过铃铛有个浅灰色底圆 */
+.msg-icon:hover {
+    background: #f0f0f0;
+}
+
+/* 未读消息小红点 */
+.unread-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 8px;
+    height: 8px;
+    background-color: #ff4d4f; /* 警示红 */
+    border: 2px solid #fff;
+    border-radius: 50%;
+}
+
+@keyframes bell-ring {
+    0% { transform: rotate(0); }
+    20% { transform: rotate(15deg); }
+    40% { transform: rotate(-15deg); }
+    60% { transform: rotate(10deg); }
+    80% { transform: rotate(-10deg); }
+    100% { transform: rotate(0); }
+}
+
+.msg-icon:hover {
+    animation: bell-ring 0.5s ease;
+    background: #f0f0f0;
+}
+
+
+/* 复刻 Upwork 风格卡片 */
+.card-box {
+    background: white;
+    border: 1px solid var(--up-border);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+/* 左侧菜单样式 */
+.menu-item {
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.menu-item:hover { background: #f9f9f9; }
+.menu-item.active {
+    color: var(--up-green);
+    background: #f2f7f2;
+}
+
+/* 隐藏控制 */
+.hidden { display: none !important; }
+
+/* 档案详情里的卡片 */
+.task-card {
+    padding: 15px;
+    border-left: 4px solid var(--up-green);
+    background: #fff;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* 基础卡片框 */
+.simple-card {
+    background: #ffffff;
+    border: 1px solid #e4ebe4; /* 非常浅的灰色 */
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease; /* 只有颜色的平滑过渡 */
+}
+
+/* 鼠标悬停：仅加深边框颜色 */
+.simple-card:hover {
+    border-color: #14a800;
+}
+
+/* 卡片内的文字排版 */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #001e00;
+    margin: 0;
+}
+
+.card-body {
+    font-size: 14px;
+    color: #5e6d5e;
+    line-height: 1.5;
+}
+
+.card-footer {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #999;
+}
+
+/* 简单的标签 */
+.simple-tag {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #f2f7f2;
+    color: #14a800;
+    border: 1px solid #d5e0d5;
+}
+
+/* 卡片底部的按鈕容器 */
+.card-actions {
+    display: flex;
+    justify-content: flex-end; /* 按鈕靠右對齊 */
+    gap: 12px;                /* 按鈕之間的間距 */
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0; /* 加一條淡淡的分隔線 */
+}
+
+/* 次要按鈕樣式 (查看詳情/查看詳情等) */
+.btn-secondary {
+    background: transparent;
+    border: 1px solid #14a800;
+    color: #14a800;
+    padding: 6px 16px;
+    border-radius: 18px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #f2f7f2;
+}
+
+/* 為了區分，讓“查看手機”和“導出報告”稍微特別一點點 */
+.btn-action {
+    background: #14a800;
+    border: 1px solid #14a800;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 18px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-action:hover {
+    background: #118f00;
+}
+
+/* --- 按钮容器 --- */
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* --- 基础按钮样式 (所有按钮通用) --- */
+.btn-base {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease; /* 让颜色变化平滑一点 */
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- 1. 空心按钮 (查看手机 / 查看详情) --- */
+.btn-outline-custom {
+    background: white;
+    border: 1px solid #14a800;
+    color: #14a800;
+}
+
+.btn-outline-custom:hover {
+    background: #f2f7f2; /* 悬停时淡淡的绿底 */
+}
+
+/* 点击效果：轻微下沉，颜色变深 */
+.btn-outline-custom:active {
+    transform: translateY(1px); 
+    background: #e4eee4;
+}
+
+/* --- 2. 实心按钮 (内结处理 / 导出报告) --- */
+.btn-primary-custom {
+    background: #14a800;
+    border: 1px solid #14a800;
+    color: white;
+}
+
+.btn-primary-custom:hover {
+    background: #118f00; /* 悬停时深绿色 */
+    border-color: #118f00;
+}
+
+/* 点击效果：轻微下沉，亮度调低 */
+.btn-primary-custom:active {
+    transform: translateY(1px);
+    filter: brightness(0.9); 
+}
+

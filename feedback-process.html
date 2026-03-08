@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>举报案件处理 - EcoGov</title>
+    <style>
+        :root {
+            --up-green: #14a800;
+            --up-dark: #001e00;
+            --up-border: #e4ebe4;
+            --soft-green: #f2f7f2;
+            --text-gray: #666;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, system-ui, sans-serif;
+            background-color: #f7f9f7;
+            color: var(--up-dark);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .process-container {
+            background: white;
+            width: 100%;
+            max-width: 700px;
+            border-radius: 20px;
+            border: 1px solid var(--up-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+
+        /* 头部状态预览 */
+        .header {
+            padding: 25px 30px;
+            background: var(--soft-green);
+            border-bottom: 1px solid var(--up-border);
+        }
+
+        .header h2 { margin: 0 0 5px 0; font-size: 20px; }
+        .case-id { font-size: 13px; color: var(--text-gray); }
+
+        /* 内容区块 */
+        .section {
+            padding: 30px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .section-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--up-green);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        /* 举报详情简述 */
+        .report-summary {
+            background: #fdfdfd;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid var(--up-green);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* 处理表单 */
+        .form-item { margin-bottom: 20px; }
+        .form-item label { display: block; font-size: 14px; margin-bottom: 8px; font-weight: 500; }
+        
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--up-border);
+            border-radius: 15px; /* 圆润输入框 */
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        textarea { height: 120px; resize: none; }
+        input:focus, select:focus, textarea:focus { border-color: var(--up-green); box-shadow: 0 0 0 3px rgba(20, 168, 0, 0.05); }
+
+        /* 附件上传模拟 */
+        .upload-placeholder {
+            border: 2px dashed var(--up-border);
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .upload-placeholder:hover { background: var(--soft-green); border-color: var(--up-green); }
+
+        /* 底部操作 */
+        .footer-actions {
+            padding: 20px 30px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            background: #fafafa;
+        }
+
+        /* 绿色圆框按钮 */
+        .btn-round {
+            padding: 12px 30px;
+            border-radius: 30px; /* 胶囊形状 */
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--up-green);
+            outline: none;
+        }
+
+        .btn-cancel { background: white; color: var(--up-green); }
+        .btn-submit { background: var(--up-green); color: white; }
+
+        .btn-round:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(20, 168, 0, 0.15); }
+        .btn-round:active { transform: scale(0.96); }
+
+    </style>
+</head>
+<body>
+
+    <div class="process-container">
+        <div class="header">
+            <h2>处理：非法排污举报核查</h2>
+            <div class="case-id">编号：#20260210009  |  提交时间：2026-02-10 14:20</div>
+        </div>
+
+        <div class="section">
+            <span class="section-label">举报原件摘要</span>
+            <div class="report-summary">
+                “城北工业区 A-03 号厂房凌晨排放刺鼻气体，烟囱可见明显黑烟，影响周边居民呼吸。”
+            </div>
+        </div>
+
+        <div class="section">
+            <span class="section-label">处理信息录入</span>
+            
+            <div class="form-item">
+                <label>核查结果判定</label>
+                <select>
+                    <option value="">请选择核查结论</option>
+                    <option value="1">举报属实 - 已责令整改</option>
+                    <option value="2">部分属实 - 持续监测</option>
+                    <option value="3">举报不实 - 误报</option>
+                    <option value="4">转交其他部门</option>
+                </select>
+            </div>
+
+            <div class="form-item">
+                <label>处理详情说明</label>
+                <textarea placeholder="请详细记录现场检查情况、采取的措施以及对举报人的反馈意见..."></textarea>
+            </div>
+
+            <div class="form-item">
+                <label>现场勘查证明 (照片/文书)</label>
+                <div class="upload-placeholder" onclick="alert('触发文件选择器')">
+                    点击或拖拽上传核查现场照片或签章文件
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-actions">
+            <button class="btn-round btn-cancel" onclick="window.history.back()">返回列表</button>
+            <button class="btn-round btn-submit" onclick="submitProcess()">提交办结</button>
+        </div>
+    </div>
+
+    <script>
+        function submitProcess() {
+            // 简单的交互反馈
+            if(confirm('确定要提交此处理结果并结案吗？')) {
+                alert('结案成功！处理结果已同步至政务系统。');
+                window.history.back();
+            }
+        }
+    </script>
+
+</body>
+</html>

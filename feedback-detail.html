@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>举报反馈详情 - EcoGov</title>
+    <style>
+        :root {
+            --up-green: #14a800;
+            --up-dark: #001e00;
+            --up-border: #e4ebe4;
+            --up-gray: #f9fbf9;
+            --soft-green: #f2f7f2;
+            --alert-red: #bc2222;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, system-ui, sans-serif;
+            background-color: #f0f2f0;
+            color: var(--up-dark);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .feedback-container {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 16px;
+            border: 1px solid var(--up-border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        /* 头部：标题与紧急程度 */
+        .detail-header {
+            padding: 30px;
+            border-bottom: 1px solid var(--up-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title-area h1 {
+            margin: 0;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .priority-tag {
+            background: #fff0f0;
+            color: var(--alert-red);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid #ffdada;
+        }
+
+        /* 内容区 */
+        .detail-body { padding: 30px; }
+
+        /* 举报人简报卡片 */
+        .reporter-card {
+            background: var(--up-gray);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        /* 举报内容展示 */
+        .content-section { margin-bottom: 30px; }
+
+        .content-section label {
+            display: block;
+            color: var(--up-green);
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .description-text {
+            line-height: 1.7;
+            font-size: 15px;
+            color: #333;
+            background: #fff;
+            padding: 15px;
+            border: 1px solid var(--up-border);
+            border-radius: 12px;
+        }
+
+        /* 模拟图片附件 */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .photo-item {
+            aspect-ratio: 4/3;
+            background: #eee;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 12px;
+            border: 1px solid var(--up-border);
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 底部按钮组 */
+        .btn-group {
+            padding: 20px 30px;
+            background: #fcfcfc;
+            border-top: 1px solid var(--up-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .btn-round {
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--up-green);
+        }
+
+        .btn-outline { background: white; color: var(--up-green); }
+        .btn-solid { background: var(--up-green); color: white; }
+
+        .btn-round:hover { opacity: 0.85; }
+        .btn-round:active { transform: scale(0.96); }
+
+    </style>
+</head>
+<body>
+
+    <div class="feedback-container">
+        <div class="detail-header">
+            <div class="title-area">
+                <h1>⚠️ 疑似非法排污举报详情</h1>
+                <span class="priority-tag">紧急核查</span>
+            </div>
+            <button class="btn-round btn-outline" onclick="window.history.back()">返回</button>
+        </div>
+
+        <div class="detail-body">
+            <div class="reporter-card">
+                <div>
+                    <div class="info-label">举报人姓名</div>
+                    <div class="info-value">王*先生</div>
+                </div>
+                <div>
+                    <div class="info-label">举报时间</div>
+                    <div class="info-value">2026-02-10 14:20</div>
+                </div>
+                <div>
+                    <div class="info-label">关联企业</div>
+                    <div class="info-value">城北 A-03 工业厂区</div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <label>举报描述</label>
+                <div class="description-text">
+                    本人系附近居民，近期连续多日发现 A-03 厂房在凌晨 2 点左右排放黑色烟雾，并伴有强烈的刺激性化学气味，严重影响周边社区生活，请求环保部门尽快取样调查。
+                </div>
+            </div>
+
+            <div class="content-section">
+                <label>现场取证照片 (3)</label>
+                <div class="photo-grid">
+                    <div class="photo-item" style="background-image: url('https://via.placeholder.com/200x150?text=Smoke+Photo+1')"></div>
+                    <div class="photo-item" style="background-image: url('https://via.placeholder.com/200x150?text=Factory+Gate')"></div>
+                    <div class="photo-item" style="background-image: url('https://via.placeholder.com/200x150?text=Evidence+3')"></div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <label>备注信息</label>
+                <p style="font-size: 14px; color: #666;">举报人已勾选“保护隐私”，请在联系时注意脱敏处理。</p>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-round btn-outline" onclick="window.location.href='feedback-process.html'">立即处理</button>
+            <button class="btn-round btn-solid" onclick="alert('已将此任务转派给现场执法大队')">内结并派单</button>
+        </div>
+    </div>
+
+</body>
+</html>
